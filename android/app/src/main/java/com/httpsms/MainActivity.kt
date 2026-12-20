@@ -211,7 +211,6 @@ class MainActivity : AppCompatActivity() {
 
         if(Settings.isDebugLogEnabled(this)) {
             Timber.plant(Timber.DebugTree())
-            Timber.plant(LogzTree(this.applicationContext))
         }
     }
 
