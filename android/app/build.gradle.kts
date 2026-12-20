@@ -11,6 +11,7 @@ val gitHash = providers.exec {
 
 android {
     compileSdk = 37
+    compileSdkMinor = 0
 
     defaultConfig {
         applicationId = "com.httpsms"
