@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "268943106737",
+    "project_id": "menumania-httpsms",
+    "storage_bucket": "menumania-httpsms.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:268943106737:android:bf16a2fa50a9b136da7890",
+        "android_client_info": {
+          "package_name": "httpsms.menumania.gateway"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqn5UJB9Zmhz7ql4vRp7cW4N4I-G8VOgw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
