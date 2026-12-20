@@ -13,7 +13,7 @@ android {
     compileSdkMinor = 0
 
     defaultConfig {
-        applicationId = "com.httpsms"
+        applicationId = "httpsms.menumania.gateway"
         minSdk = 28
         targetSdk = 37
         versionCode = 1
