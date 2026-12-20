@@ -1,7 +1,6 @@
 plugins {
     id("com.android.application")
     id("com.google.gms.google-services")
-    id("io.sentry.android.gradle") version "6.14.0"
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
@@ -14,7 +13,7 @@ android {
     compileSdkMinor = 0
 
     defaultConfig {
-        applicationId = "com.httpsms"
+        applicationId = "httpsms.menumania.gateway"
         minSdk = 28
         targetSdk = 37
         versionCode = 1
