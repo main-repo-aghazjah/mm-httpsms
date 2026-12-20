@@ -190,7 +190,7 @@ jobs:
           JSON
 
       - name: Compile Android debug variant (no artifact publication)
-        run: ./gradlew --no-daemon --stacktrace assembleDebug
+        run: bash ./gradlew --no-daemon --stacktrace assembleDebug
 
   build-web:
     name: Build Web
