@@ -31,7 +31,9 @@ The current CI compiles a debug variant but does not publish an APK. Release sig
 
 ## Server connection
 
-The app intentionally has no upstream API URL default. Enter the HTTPS API base URL provided for the MenuMania deployment on the login screen. The server must implement the compatible httpSMS API endpoints used by the app.
+The selected MenuMania production API hostname is `https://httpsms.menumania.ir`.
+
+The app intentionally has no upstream API URL default. Do not treat this hostname as live until DNS, TLS, the production API deployment, and compatibility checks are complete. The server must implement the compatible httpSMS API endpoints used by the app. Until deployment is verified, enter a reachable HTTPS API base URL manually for testing.
 
 ## Before operational release
 
