@@ -268,7 +268,6 @@ object Settings {
             .getDefaultSharedPreferences(context)
             .getString(this.SETTINGS_API_KEY,null)
 
-        Timber.d("SETTINGS_API_KEY: [$apiKey]")
         return apiKey
     }
 
@@ -338,7 +337,6 @@ object Settings {
             .getDefaultSharedPreferences(context)
             .getString(this.SETTINGS_FCM_TOKEN,null)
 
-        Timber.d("SETTINGS_FCM_TOKEN: [$activeStatus]")
         return activeStatus
     }
 
