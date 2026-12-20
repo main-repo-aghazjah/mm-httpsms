@@ -1,7 +1,6 @@
 plugins {
     id("com.android.application")
     id("com.google.gms.google-services")
-    id("io.sentry.android.gradle") version "6.14.0"
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
