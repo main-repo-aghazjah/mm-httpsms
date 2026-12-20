@@ -2,16 +2,19 @@
 
 This is MenuMania's working fork of the upstream httpSMS Android client. Upstream attribution and the AGPL-3.0 license remain in the repository.
 
+## Android identity
+
+The final Android application ID is `httpsms.menumania.gateway`. The Gradle namespace and Kotlin package remain `com.httpsms`; Android application ID and source namespace are separate settings.
+
 ## Local Firebase configuration
 
 Firebase configuration is specific to the MenuMania environment and must not be committed.
 
-1. Finalize the Android application ID in `app/build.gradle.kts`.
-2. Create or select a Firebase project owned by MenuMania.
-3. Register an Android app with exactly that application ID.
-4. Enable Firebase Cloud Messaging.
-5. Download its `google-services.json` into `android/app/google-services.json`.
-6. Keep the file local; it is ignored by `android/.gitignore`.
+1. Create or select a Firebase project owned by MenuMania.
+2. Register an Android app with the exact application ID `httpsms.menumania.gateway`.
+3. Enable Firebase Cloud Messaging.
+4. Download its `google-services.json` into `android/app/google-services.json`.
+5. Keep the file local; it is ignored by `android/.gitignore`.
 
 Do not reuse the upstream Firebase project. The CI placeholder only validates compilation; it cannot provide working FCM registration or push delivery.
 
