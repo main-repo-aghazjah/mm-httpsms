@@ -1,14 +1,12 @@
-# httpSMS
+# MenuMania SMS Gateway (Fork of httpSMS)
 
-[![CI/CD](https://github.com/NdoleStudio/httpsms/actions/workflows/ci.yaml/badge.svg)](https://github.com/NdoleStudio/httpsms/actions/workflows/ci.yaml)
-[![GitHub contributors](https://img.shields.io/github/contributors/NdoleStudio/httpsms)](https://github.com/NdoleStudio/httpsms/graphs/contributors)
-[![GitHub license](https://img.shields.io/github/license/NdoleStudio/httpsms?color=brightgreen)](https://github.com/NdoleStudio/httpsms/blob/master/LICENSE)
-[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
-[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/NdoleStudio/httpsms/badges/quality-score.png?b=main)](https://scrutinizer-ci.com/g/NdoleStudio/httpsms/?branch=main)
-[![Better Stack Badge](https://uptime.betterstack.com/status-badges/v1/monitor/ldl5.svg)](https://uptime.betterstack.com/?utm_source=status_badge)
-[![Greptile: The War on Bugs](https://www.greptile.com/badge.svg)](https://www.greptile.com/?utm_source=oss_badge&utm_medium=readme&utm_campaign=greptile_for_open_source)
-[![Sponsors](https://img.shields.io/github/sponsors/ndolestudio?logo=github)](https://github.com/sponsors/ndolestudio)
-[![Discord](https://img.shields.io/discord/1095778291488653372?label=Discord)](https://discord.gg/kGk8HVqeEZ)
+[![MenuMania CI](https://github.com/main-repo-aghazjah/mm-httpsms/actions/workflows/ci.yaml/badge.svg)](https://github.com/main-repo-aghazjah/mm-httpsms/actions/workflows/ci.yaml)
+[![License](https://img.shields.io/github/license/main-repo-aghazjah/mm-httpsms)](LICENSE)
+
+This repository is MenuMania's working fork of **[httpSMS](https://github.com/NdoleStudio/httpsms)**, originally created and maintained by NdoleStudio. The upstream project provides an SMS gateway built around an Android phone: an HTTP API accepts message requests, the Android application sends messages through the device's SMS capability, and received messages can be forwarded to configured webhooks.
+
+> [!IMPORTANT]
+> This is a development fork, not a declaration that a MenuMania-branded service is deployed or production-ready. The setup, environment, Firebase, Cloudflare, SMTP, API and Android configuration examples below are retained from upstream documentation for technical reference. They are **not** MenuMania production settings. Do not reuse upstream project IDs, credentials, service URLs, or deployment assumptions. MenuMania-specific configuration and deployment instructions will be documented after technical review.
 
 [httpSMS](https://httpsms.com) is a service that lets you use your Android phone as an SMS Gateway to send and receive SMS messages.
 You make a request to a simple HTTP API and it triggers your Android phone to send an SMS. SMS messages received on your android phone can also be forwarded to your webhook endpoint.
@@ -137,7 +135,7 @@ Android App-->>httpSMS API: [Async] Send result of sending SMS
 Android App-->>httpSMS API: [Async] Send Delivery Report
 ```
 
-## Self Host Setup - Docker
+## Upstream self-host setup reference (not yet adapted for MenuMania)
 
 ### 1. Setup Firebase
 
@@ -277,8 +275,10 @@ go test -v -timeout 120s ./...
 docker compose down -v
 ```
 
-Integration tests also run automatically in CI on every push/PR to `main`.
+Integration tests are intended to run automatically through MenuMania CI on pull requests, pushes to the `main` and `menumania/**` branches, and a weekly schedule. The current GitHub Actions execution status is tracked in [PR #3](https://github.com/main-repo-aghazjah/mm-httpsms/pull/3).
 
 ## License
+
+This fork retains the upstream project's AGPL-3.0 license and all applicable copyright and attribution notices. MenuMania does not claim authorship or ownership of the upstream code; MenuMania-specific changes are recorded in this fork's commit history.
 
 This project is licensed under the GNU AFFERO GENERAL PUBLIC LICENSE Version 3 - see the [LICENSE](LICENSE) file for details

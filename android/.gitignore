@@ -14,3 +14,6 @@
 .cxx
 .kotlin/sessions/
 local.properties
+
+# Firebase project configuration is environment-specific; never commit it.
+/app/google-services.json
