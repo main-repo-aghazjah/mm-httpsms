@@ -4,21 +4,26 @@ on:
   push:
     branches:
       - main
+      - "menumania/**"
   pull_request:
     branches:
       - main
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1"
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-cd-${{ github.ref }}
-  cancel-in-progress: false
+  group: menumania-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   integration-tests:
     name: Run Integration Tests
     runs-on: ubuntu-26.04
+    timeout-minutes: 45
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
@@ -123,6 +128,7 @@ jobs:
     name: Build Web
     needs: integration-tests
     runs-on: ubuntu-26.04
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: ./web
