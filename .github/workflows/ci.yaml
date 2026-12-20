@@ -128,7 +128,7 @@ jobs:
 
 
   android-compile-check:
-    name: Android Compile Check (non-distributable)
+    name: Android Compile Check (MenuMania Firebase config)
     needs: integration-tests
     runs-on: ubuntu-26.04
     timeout-minutes: 35
@@ -161,35 +161,29 @@ jobs:
       - name: Set Up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Use temporary Firebase config for compile-only check
+      - name: Validate MenuMania Firebase config
         run: |
-          cat > app/google-services.json <<'JSON'
-          {
-            "project_info": {
-              "project_number": "000000000000",
-              "project_id": "menumania-ci-placeholder",
-              "storage_bucket": "menumania-ci-placeholder.invalid"
-            },
-            "client": [
-              {
-                "client_info": {
-                  "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
-                  "android_client_info": {
-                    "package_name": "httpsms.menumania.gateway"
-                  }
-                },
-                "api_key": [
-                  {
-                    "current_key": "ci-placeholder-not-a-real-api-key"
-                  }
-                ]
-              }
-            ],
-            "configuration_version": "1"
-          }
-          JSON
+          CONFIG="app/google-services.json"
+          if [ ! -f "$CONFIG" ]; then
+            echo "::error::Missing app/google-services.json. Add the MenuMania Firebase config to this branch."
+            exit 1
+          fi
 
-      - name: Compile Android debug variant (no artifact publication)
+          PROJECT_ID="$(jq -r '.project_info.project_id // empty' "$CONFIG")"
+          PACKAGE_NAME="$(jq -r '.client[0].client_info.android_client_info.package_name // empty' "$CONFIG")"
+
+          if [ "$PROJECT_ID" != "menumania-httpsms" ]; then
+            echo "::error::Unexpected Firebase project ID: $PROJECT_ID"
+            exit 1
+          fi
+          if [ "$PACKAGE_NAME" != "httpsms.menumania.gateway" ]; then
+            echo "::error::Unexpected Android package name: $PACKAGE_NAME"
+            exit 1
+          fi
+
+          echo "Validated MenuMania Firebase project and Android package."
+
+      - name: Compile Android debug variant with MenuMania Firebase config
         run: bash ./gradlew --no-daemon --stacktrace assembleDebug
 
   build-web:
