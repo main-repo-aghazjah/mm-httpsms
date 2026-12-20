@@ -2,18 +2,16 @@
 
 ## Supported Versions
 
-MenuMania's maintained version is the `main` branch of this repository. Until a release policy is established, security fixes are handled on a best-effort basis in that branch.
+This fork is currently under evaluation and development. It has no MenuMania production release or formal supported-version policy yet. The `main` branch is the repository's default development branch; that does not imply a production support commitment.
 
 | Version | Supported |
 | ------- | --------- |
-| main    | :white_check_mark: |
+| No production release | Not yet established |
 
 ## Reporting a Vulnerability
 
 Please do not report exploitable vulnerabilities in public issues.
 
-If GitHub's private vulnerability reporting is enabled for this repository, use the repository's **Security → Advisories** reporting flow. Otherwise, contact MenuMania privately at **info@menumania.ir**.
+Report security concerns privately to **info@menumania.ir**. Please include the affected component, potential impact, and reproduction steps where safe. Do not include real customer data, credentials, tokens, or live secrets in a report.
 
-Please include a description of the affected component, impact, and steps to reproduce where safe. Do not include real customer data, credentials, or live secrets in a report.
-
-This policy applies to the MenuMania fork. The upstream project has its own security process; see [NdoleStudio/httpsms](https://github.com/NdoleStudio/httpsms) for upstream-specific reporting.
+This policy applies to the MenuMania fork. For vulnerabilities in the original upstream project, consult [NdoleStudio/httpsms](https://github.com/NdoleStudio/httpsms) and its own reporting process.
