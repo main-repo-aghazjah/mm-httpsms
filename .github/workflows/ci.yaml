@@ -125,6 +125,65 @@ jobs:
         working-directory: ./tests
         run: docker compose down -v
 
+
+  android-compile-check:
+    name: Android Compile Check (non-distributable)
+    needs: integration-tests
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: ./android
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Set Up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set Up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android 37 SDK
+        run: sdkmanager "platforms;android-37" "build-tools;37.0.0"
+
+      - name: Set Up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Use temporary Firebase config for compile-only check
+        run: |
+          cat > app/google-services.json <<'JSON'
+          {
+            "project_info": {
+              "project_number": "000000000000",
+              "project_id": "menumania-ci-placeholder",
+              "storage_bucket": "menumania-ci-placeholder.invalid"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+                  "android_client_info": {
+                    "package_name": "com.httpsms"
+                  }
+                },
+                "api_key": [
+                  {
+                    "current_key": "ci-placeholder-not-a-real-api-key"
+                  }
+                ]
+              }
+            ],
+            "configuration_version": "1"
+          }
+          JSON
+
+      - name: Compile Android debug variant (no artifact publication)
+        run: ./gradlew --no-daemon --stacktrace assembleDebug
+
   build-web:
     name: Build Web
     needs: integration-tests
