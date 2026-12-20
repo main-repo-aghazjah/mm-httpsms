@@ -1,3 +1,4 @@
+# MenuMania-owned CI workflow; test and build only, with no upstream deployment targets.
 name: MenuMania CI
 
 on:
